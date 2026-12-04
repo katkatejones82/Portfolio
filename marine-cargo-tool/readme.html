@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>README — MarineCargo.Insight</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.3rem; color: #0c4a6e; margin: 1.8rem 0 0.8rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
+        h3 { font-size: 1.05rem; margin: 1.2rem 0 0.5rem; color: #334155; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.4rem; }
+        code {
+            background: #e2e8f0;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th { background: #f1f5f9; font-weight: 600; color: #0c4a6e; }
+        .warning {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+        }
+        .info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+        }
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #cbd5e1;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📖 MarineCargo.Insight — README</h1>
+    <p>Global guide to marine cargo insurance requirements • Freedom of Services vs Local Placement</p>
+</header>
+
+<h2>📌 Project Overview</h2>
+<p><strong>MarineCargo.Insight</strong> is an interactive reference tool showing marine cargo insurance requirements worldwide — comparing <strong>Freedom of Services</strong> (foreign insurers welcome) vs <strong>local placement rules</strong> (local insurer required or preferred). Designed for importers, exporters, logistics teams and insurance professionals.</p>
+
+<div class="warning">
+    <strong>⚠️ Important Disclaimer:</strong> Content is interpretation and guidance only. It is <strong>NOT</strong> official regulatory confirmation. Always verify requirements with the relevant local authority or regulator before shipping or placing insurance.
+</div>
+
+<h2>📁 File Structure</h2>
+<pre>project-folder/
+├── index.html      ← Main web page
+├── styles.css      ← Styling and visual design
+├── script.js       ← Country data + search/filter logic
+└── README.html     ← This file</pre>
+
+<h2>🚀 Quick Start</h2>
+<ol>
+    <li>Place all four files in the <strong>same folder</strong></li>
+    <li>Double-click <code>index.html</code> to open it in your web browser</li>
+    <li>No internet connection or server required — runs entirely locally on your device</li>
+</ol>
+
+<h2>🔍 Features Guide</h2>
+
+<h3>Search</h3>
+<ul>
+    <li>Type any country name, region, or keyword into the search box</li>
+    <li>Press <strong>Enter</strong> to apply the filter</li>
+    <li>Search is case-insensitive</li>
+</ul>
+
+<h3>Filters</h3>
+<table>
+    <tr><th>Filter</th><th>Options</th></tr>
+    <tr><td><strong>Trade Direction</strong></td><td>All / Import / Export / Transit</td></tr>
+    <tr><td><strong>Confidence Level</strong></td><td>All / High / Medium-High / Medium</td></tr>
+    <tr><td><strong>Market Status</strong></td><td>All / Open ✅ / Restricted ⚠️ / Local Only 🔒</td></tr>
+</table>
+
+<h3>Sorting</h3>
+<ul>
+    <li><strong>A–Z Sort:</strong> Alphabetical by country name</li>
+    <li><strong>Sort by Region:</strong> Grouped by continent/region</li>
+</ul>
+
+<h3>Views</h3>
+<ul>
+    <li><strong>Card View:</strong> Easy-to-read cards with full notes displayed — best for reading details</li>
+    <li><strong>Table View:</strong> Compact horizontal format — good for scanning and side-by-side comparison</li>
+</ul>
+
+<h3>Legend / Status Key</h3>
+<table>
+    <tr><th>Indicator</th><th>Status</th><th>Meaning</th></tr>
+    <tr><td>✅ Open Market</td><td style="color:#16a34a">Free</td><td>Freedom of Services applies — foreign insurers welcome</td></tr>
+    <tr><td>⚠️ Restricted</td><td style="color:#f59e0b">Restricted</td><td>Foreign insurers permitted but limitations or local preferences apply</td></tr>
+    <tr><td>🔒 Local Required</td><td style="color:#dc2626">Mandatory</td><td>Local insurer is legally required for import cargo</td></tr>
+</table>
+
+<h3>Other Features</h3>
+<ul>
+    <li><strong>🖨️ Print Summary:</strong> Generates a clean, print-optimised version of your current view</li>
+    <li><strong>Filtered View Banner:</strong> Automatically appears when filters are active, showing how many results are displayed out of the total dataset</li>
+</ul>
+
+<h2>📖 General Principles</h2>
+<div class="info">
+    <ul>
+        <li><strong>Exports:</strong> Generally no mandatory local insurance requirement worldwide</li>
+        <li><strong>Imports:</strong> Many countries require or strongly prefer local placement</li>
+        <li><strong>Transit:</strong> Goods merely passing through are usually exempt — but always confirm locally</li>
+        <li><strong>Letters of Credit:</strong> Banks may require a locally issued policy regardless of legal rules — always check your L/C terms</li>
+    </ul>
+</div>
+
+<h3>Confidence Levels Explained</h3>
+<ul>
+    <li><strong>High:</strong> Well-established, widely documented regulations; consistent practice</li>
+    <li><strong>Medium-High:</strong> Generally clear framework but with some complexity or variation in enforcement</li>
+    <li><strong>Medium:</strong> Interpretation may vary; regulations subject to frequent change; seek local verification</li>
+</ul>
+
+<p><strong>Data Last Updated:</strong> November 2026</p>
+
+<h2>⚠️ Important — Limitations & Liability</h2>
+<ul>
+    <li>Requirements change frequently — trade agreements, sanctions, currency controls, and economic reforms can alter rules at short notice</li>
+    <li>Local laws may contain exceptions for specific cargo types, values, or industries not captured in this overview</li>
+    <li>This tool does <strong>not</strong> constitute legal, regulatory, or professional advice</li>
+    <li><strong>Always confirm</strong> with: the local insurance regulator in the destination country, your freight forwarder, or a qualified insurance broker before shipment</li>
+</ul>
+
+<h2>🛠️ How to Add or Update Countries</h2>
+<p>Open <code>script.js</code> in any text editor and locate the <code>countryData</code> array. Each country entry follows this format:</p>
+
+<pre>{
+    country: "Country Name",
+    region: "Continent / Region",
+    status: "free" | "restricted" | "mandatory",
+    tradeDirections: ["Import", "Export", "Transit"],
+    notes: "Explanation — Freedom of Services vs local placement details",
+    confidence: "High" | "Medium-High" | "Medium"
+}</pre>
+
+<p>Add new entries, save the file, and refresh <code>index.html</code> — changes appear automatically.</p>
+
+<h2>🔧 Troubleshooting</h2>
+<table>
+    <tr><th>Issue</th><th>Solution</th></tr>
+    <tr><td>Buttons not responding</td><td>Press <strong>Ctrl+F5</strong> to force-refresh and clear browser cache</td></tr>
+    <tr><td>Search not finding a country</td><td>Check spelling — search is case-insensitive but exact-matching</td></tr>
+    <tr><td>Page looks broken / unstyled</td><td>Ensure <code>styles.css</code> and <code>script.js</code> are in the <strong>same folder</strong> as <code>index.html</code></td></tr>
+    <tr><td>Data missing or incomplete</td><td>Check that <code>script.js</code> wasn't truncated — open it in a text editor to verify</td></tr>
+</table>
+
+<h2>📧 Getting Help</h2>
+<p>For issues, suggestions, or additions — check the troubleshooting section above first. Verify all file names and locations match exactly.</p>
+
+<div class="footer-note">
+    <p><strong>© 2026 MarineCargo.Insight</strong><br>
+    Data provided for reference only. No warranties expressed or implied. Use at your own discretion.</p>
+</div>
+
+</body>
+</html>

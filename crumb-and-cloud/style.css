@@ -1,0 +1,514 @@
+/* --------------------------------------------------
+   ROOT VARIABLES
+-------------------------------------------------- */
+:root {
+  --radius-card: 26px;
+  --radius-soft: 18px;
+
+  --shadow-soft: 0 8px 22px rgba(0,0,0,0.08);
+
+  --gradient-hero: linear-gradient(135deg, #f7eaff, #e8f3ff);
+  --gradient-section: linear-gradient(135deg, #f9f1ff, #eef7ff);
+  --gradient-footer: linear-gradient(135deg, #e8e8ff, #f7eaff);
+
+  --text-dark: #3a3a4a;
+  --text-soft: #5a5a6a;
+
+  --accent: #b38bff;
+  --accent-soft: #d7c6ff;
+
+  --bg-light: #ffffff;
+
+  --cloud-white: #ffffff;
+  --charcoal: #3a3a4a;
+  --lavender: #b38bff;
+  --sky-blue: #cfe8ff;
+  --peach: #ffd4c8;
+  --mint: #d9ffe8;
+}
+
+/* --------------------------------------------------
+   GLOBAL RESET
+-------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #fff, #f9f1ff, #eef7ff);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: var(--radius-card);
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+.wow-header {
+  background: var(--bg-light);
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-img {
+  height: 60px;
+  width: auto;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.logo-tagline {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.desktop-nav ul {
+  display: flex;
+  gap: 24px;
+}
+
+.desktop-nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.desktop-nav a.active {
+  color: var(--accent);
+}
+
+.cloud-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------
+   MOBILE MENU
+-------------------------------------------------- */
+.cloud-mobile-menu {
+  display: none;
+  background: var(--gradient-section);
+  padding: 20px;
+}
+
+.cloud-mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cloud-mobile-menu a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+/* --------------------------------------------------
+   HERO — FULL WIDTH WOW MODE
+-------------------------------------------------- */
+.full-hero {
+  position: relative;
+  padding: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+/* Animated pastel overlay */
+.full-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(247, 234, 255, 0.55),
+    rgba(232, 243, 255, 0.55)
+  );
+  animation: pastelFlow 12s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes pastelFlow {
+  0% {
+    background: linear-gradient(
+      135deg,
+      rgba(247, 234, 255, 0.55),
+      rgba(232, 243, 255, 0.55)
+    );
+  }
+  100% {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 240, 255, 0.55),
+      rgba(230, 250, 255, 0.55)
+    );
+  }
+}
+
+.full-hero .hero-image-wrap {
+  width: 100%;
+  height: 420px;
+}
+
+.full-hero .hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  image-rendering: auto;
+}
+
+/* HERO TEXT — POP + ANIMATION + CLOUD */
+.hero-text {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+  width: 90%;
+  max-width: 900px;
+  opacity: 0;
+  animation: fadeUp 1.2s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Floating cloud accent */
+.hero-text::before {
+  content: "☁";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.5rem;
+  color: rgba(255,255,255,0.55);
+  filter: blur(1px);
+}
+
+.hero-text h1.cloud-accent {
+  color: #fff;
+  font-size: 3rem;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+.hero-text .section-intro {
+  color: #fdfdfd;
+  font-size: 1.2rem;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  margin-bottom: 30px;
+}
+
+.hero-text .btn {
+  box-shadow: 0 6px 20px rgba(179,139,255,0.45);
+}
+
+/* --------------------------------------------------
+   BUTTONS
+-------------------------------------------------- */
+.btn {
+  padding: 12px 22px;
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  transition: 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #fff;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.shimmer {
+  box-shadow: 0 0 20px rgba(179,139,255,0.4);
+}
+
+/* --------------------------------------------------
+   SECTIONS — PASTEL GRADIENT EVERYWHERE
+-------------------------------------------------- */
+.wow-section {
+  padding: 60px 0;
+  background: var(--gradient-section);
+  border-radius: var(--radius-card);
+}
+
+.section-intro {
+  max-width: 700px;
+  margin: 10px auto 40px;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.cloud-accent {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.cloud-accent::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--lavender), var(--peach));
+}
+
+/* --------------------------------------------------
+   GRID SYSTEM
+-------------------------------------------------- */
+.card-grid,
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+}
+
+/* --------------------------------------------------
+   PRODUCT CARDS — WOW MODE
+-------------------------------------------------- */
+.product-card,
+.price-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  position: relative;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  transition: 0.25s ease;
+}
+
+/* Gradient border */
+.product-card::after,
+.price-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  padding: 3px;
+  background: linear-gradient(135deg, var(--lavender), var(--peach));
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Hover glow */
+.product-card:hover,
+.price-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(179,139,255,0.25);
+}
+
+.product-img-wrap img,
+.price-img-bg img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* --------------------------------------------------
+   ALLERGENS PAGE
+-------------------------------------------------- */
+.allergen-subheading {
+  margin-top: 10px !important;
+}
+
+.section-subintro {
+  margin-top: 10px !important;
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+.allergen-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.allergen-table-wrapper {
+  background: var(--cloud-white);
+  padding: 25px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  margin-top: 25px;
+}
+
+.allergen-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cloud-white);
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.allergen-table th {
+  background: var(--lavender);
+  padding: 16px;
+  text-align: left;
+  font-size: 18px;
+  color: white;
+}
+
+.allergen-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 18px;
+}
+
+.allergen-table td:nth-child(2),
+.allergen-table td:nth-child(3) {
+  font-size: 22px;
+}
+
+.cat-row {
+  background: var(--mint);
+  font-weight: 600;
+  padding: 14px;
+  font-size: 18px;
+}
+
+.allergen-table tr:hover td {
+  background: var(--sky-blue);
+  transition: 0.2s ease;
+}
+
+/* --------------------------------------------------
+   FOOTER — PASTEL WOW
+-------------------------------------------------- */
+.wow-footer {
+  background: var(--gradient-footer);
+  padding: 40px 0;
+  margin-top: 60px;
+  border-radius: var(--radius-card);
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.footer-right ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.footer-right a {
+  text-decoration: none;
+  color: var(--text-dark);
+}
+
+.footer-stamp {
+  text-align: center;
+}
+
+.stamp-cloud {
+  font-size: 2rem;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(179,139,255,0.45);
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+@media (max-width: 900px) {
+  .desktop-nav {
+    display: none;
+  }
+  .cloud-menu-toggle {
+    display: block;
+  }
+  .hero-text {
+    top: 30%;
+    width: 95%;
+  }
+  .hero-text h1.cloud-accent {
+    font-size: 2.2rem;
+  }
+  .hero-text .section-intro {
+    font-size: 1rem;
+  }
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------
+   PRICE PAGE SMALL PRINT
+-------------------------------------------------- */
+.price-small-print {
+  margin-top: 40px !important;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+

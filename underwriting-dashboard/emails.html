@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Templates — UnderWit</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-icon">U</div>
+          <div>
+            <div class="logo-text">UnderWit</div>
+            <div class="logo-subtitle">Underwriting Suite</div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section">WORKSPACE</div>
+          <div class="nav-item" onclick="window.location.href='index.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Dashboard
+          </div>
+          <div class="nav-item" onclick="window.location.href='claims.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Claims Register
+          </div>
+          <div class="nav-item" onclick="window.location.href='clients.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Clients
+          </div>
+          <div class="nav-item" onclick="window.location.href='renewals.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Renewal Manager
+          </div>
+          <div class="nav-item active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+            Email Templates
+          </div>
+          <div class="nav-section">PRODUCTIVITY</div>
+          <div class="nav-item" onclick="window.location.href='tasks.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Tasks & Diary
+          </div>
+          <div class="nav-item" onclick="window.location.href='broker.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Broker Log
+          </div>
+          <div class="nav-item" onclick="window.location.href='calculators.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+            Calculators
+          </div>
+          <div class="nav-section">SYSTEM</div>
+          <div class="nav-item" onclick="window.location.href='settings.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0 1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1.51-1V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-avatar">KJ</div>
+          <div><div class="user-name">Katie Jones</div></div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <p class="page-category">WORKSPACE</p>
+        <h1 class="page-title">Email Templates</h1>
+        <p class="page-desc">Create, edit, and manage standard email templates for client and broker communications — including Claims and Underwriting templates.</p>
+
+        <div class="top-actions-row">
+          <input type="text" class="search-input" placeholder="Search templates by name or category...">
+          <button class="btn-primary">+ New Template</button>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Template Name</th>
+                <th>Category</th>
+                <th>Subject Line</th>
+                <th>Last Updated</th>
+                <th>Usage Count</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- === CLAIMS TEMPLATES === -->
+              <tr>
+                <td><strong>Claim — Acknowledgement</strong></td>
+                <td><span class="status-badge status-scheduled">Claims</span></td>
+                <td>We've received your claim — [Claim Reference]</td>
+                <td>30/11/2026</td>
+                <td>12</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Claim — Request for Information</strong></td>
+                <td><span class="status-badge status-scheduled">Claims</span></td>
+                <td>Information needed — Claim [Claim Reference]</td>
+                <td>30/11/2026</td>
+                <td>8</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Claim — Status Update</strong></td>
+                <td><span class="status-badge status-scheduled">Claims</span></td>
+                <td>Update on your claim — [Claim Reference]</td>
+                <td>30/11/2026</td>
+                <td>15</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Claim — Settlement Offer</strong></td>
+                <td><span class="status-badge status-scheduled">Claims</span></td>
+                <td>Settlement offer — Claim [Claim Reference]</td>
+                <td>30/11/2026</td>
+                <td>4</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Claim — Closure / Final Response</strong></td>
+                <td><span class="status-badge status-scheduled">Claims</span></td>
+                <td>Your claim — [Claim Reference] — Update</td>
+                <td>30/11/2026</td>
+                <td>6</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+
+              <!-- === UNDERWRITING TEMPLATES === -->
+              <tr>
+                <td><strong>Underwriting — Proposal Acknowledgement</strong></td>
+                <td><span class="status-badge status-active">Underwriting</span></td>
+                <td>Thank you for your proposal — [Client Name]</td>
+                <td>30/11/2026</td>
+                <td>22</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Underwriting — Request for Information</strong></td>
+                <td><span class="status-badge status-active">Underwriting</span></td>
+                <td>Further information required — Quote [Reference]</td>
+                <td>30/11/2026</td>
+                <td>18</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Underwriting — Quotation Issued</strong></td>
+                <td><span class="status-badge status-active">Underwriting</span></td>
+                <td>Quotation — [Client Name] — Reference [Reference]</td>
+                <td>30/11/2026</td>
+                <td>14</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Underwriting — Decline to Quote</strong></td>
+                <td><span class="status-badge status-active">Underwriting</span></td>
+                <td>Update — Proposal for [Client Name]</td>
+                <td>30/11/2026</td>
+                <td>3</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Underwriting — Confirmation of Cover</strong></td>
+                <td><span class="status-badge status-active">Underwriting</span></td>
+                <td>Confirmation of Cover — [Client Name] — Policy [Number]</td>
+                <td>30/11/2026</td>
+                <td>10</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+
+              <!-- === EXISTING TEMPLATES === -->
+              <tr>
+                <td><strong>Renewal — Initial Notice</strong></td>
+                <td><span class="status-badge status-pending">Renewals</span></td>
+                <td>Your upcoming policy renewal — [Client Name]</td>
+                <td>28/11/2026</td>
+                <td>24</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Renewal — Quote Ready</strong></td>
+                <td><span class="status-badge status-pending">Renewals</span></td>
+                <td>Your renewal quote is ready — please review</td>
+                <td>25/11/2026</td>
+                <td>18</td>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small btn-secondary">Preview</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
+

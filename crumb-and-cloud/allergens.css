@@ -1,0 +1,126 @@
+/* ALLERGENS PAGE */
+
+.allergens-body {
+  background: var(--cloud-white);
+  color: var(--charcoal);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header */
+.allergens-header {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(90deg, var(--lavender), var(--sky-blue));
+  box-shadow: var(--shadow-soft);
+}
+
+.allergens-header h1 {
+  font-size: 42px;
+  margin: 0;
+}
+
+.allergens-sub {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+/* HERO INTRO */
+.menu-hero {
+  padding: 40px 0; /* reduced */
+}
+
+.cloud-accent {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.cloud-accent::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 70px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--lavender), var(--peach));
+}
+
+.section-intro {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* FINAL — Move allergen subheading up a LOT */
+.allergen-subheading {
+  margin-top: -50px;   /* big upward shift */
+  margin-bottom: 4px;
+}
+
+/* FINAL — Move paragraph up too */
+.section-subintro {
+  margin-top: -30px;   /* strong upward shift */
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+/* Allergen icon grid */
+.allergen-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+/* FULL ALLERGEN TABLE — Move up */
+.gradient-section {
+  padding-top: 10px; /* reduced */
+}
+
+.gradient-section .cloud-accent {
+  margin-top: -40px; /* strong upward shift */
+}
+
+/* Table */
+.allergen-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cloud-white);
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.allergen-table th {
+  background: var(--lavender);
+  padding: 16px;
+  text-align: left;
+  font-size: 18px;
+  color: white;
+}
+
+.allergen-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 18px;
+}
+
+.allergen-table td:nth-child(2),
+.allergen-table td:nth-child(3) {
+  font-size: 22px; /* bigger emoji icons */
+}
+
+.cat-row {
+  background: var(--mint);
+  font-weight: 600;
+  padding: 14px;
+  font-size: 18px;
+}
+
+/* Hover */
+.allergen-table tr:hover td {
+  background: var(--sky-blue);
+  transition: 0.2s ease;
+}

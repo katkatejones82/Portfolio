@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marine Cargo Claims Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>🚢 Marine Cargo Claims Dashboard</h1>
+  <div style="margin-bottom:20px;">
+    <button onclick="window.location.href='new-claim.html'">➕ Log New Claim</button>
+  </div>
+  <div>
+    <input type="text" id="searchInput" class="search-bar" placeholder="Search: reference, insured, description...">
+    <button onclick="searchClaims()">Search</button>
+    <button onclick="showAll()">Show All Claims</button>
+  </div>
+  <h2>📊 Cargo Claims Overview</h2>
+  <div class="stats">
+    <div class="stat-card"><h3>Total Cargo Claims</h3><div class="value" id="totalClaims">0</div></div>
+    <div class="stat-card"><h3>Gross Incurred</h3><div class="value" id="grossIncurred">£0</div></div>
+    <div class="stat-card"><h3>Total Paid</h3><div class="value" id="totalPaid">£0</div></div>
+    <div class="stat-card"><h3>Total Recovered</h3><div class="value" id="totalRecovered">£0</div></div>
+    <div class="stat-card"><h3>Net Incurred</h3><div class="value" id="netIncurred">£0</div></div>
+  </div>
+  <h2>🏢 Insured Profile</h2>
+  <div>
+    <input type="text" id="insuredInput" class="search-bar" placeholder="e.g. PARS FOODS">
+    <button onclick="showInsured()">View Profile</button>
+  </div>
+  <div id="insuredProfile" class="insured-profile hidden">
+    <h3 id="insuredName">—</h3>
+    <div class="profile-grid">
+      <div class="profile-item"><label>Premium</label><p id="p-premium">—</p></div>
+      <div class="profile-item"><label>Cargo Claims</label><p id="p-claims">—</p></div>
+      <div class="profile-item"><label>Total Incurred</label><p id="p-incurred">—</p></div>
+      <div class="profile-item"><label>Total Recovered</label><p id="p-recovered">—</p></div>
+      <div class="profile-item"><label>Net Incurred</label><p id="p-net">—</p></div>
+      <div class="profile-item"><label>Loss Ratio</label><p id="p-ratio">—</p></div>
+    </div>
+    <h4 style="margin-top:20px;">Claims History:</h4>
+    <div id="insuredClaimsList"></div>
+  </div>
+  <h2>📋 Cargo Claims Register</h2>
+  <table id="claimsTable">
+    <thead>
+      <tr>
+        <th>Reference</th><th>Insured</th><th>Cargo Type</th><th>Route</th><th>Gross Incurred</th><th>Paid</th><th>Recovered</th><th>Net Incurred</th><th>Status</th><th>Handler</th><th>Description</th>
+      </tr>
+    </thead>
+    <tbody id="claimsBody"></tbody>
+  </table>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,137 @@
+/* Shared Pastel Theme */
+:root {
+  --cloud-white: #FDFDFC;
+  --lavender: #F1ECFA;
+  --sky-blue: #EEF6FF;
+  --mint: #E9F8F2;
+  --yellow: #FFF7D6;
+  --charcoal: #2a2a2c;
+  --radius-soft: 18px;
+  --shadow-soft: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--mint);
+  color: var(--charcoal);
+}
+
+/* Header */
+header {
+  background: linear-gradient(90deg, var(--lavender), var(--sky-blue));
+  padding: 18px 0;
+  box-shadow: var(--shadow-soft);
+}
+
+header .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+/* Prices Section */
+#prices {
+  padding: 80px 0;
+}
+
+#prices h2 {
+  text-align: center;
+  font-size: 2.4rem;
+}
+
+.intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.price-grid {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.price-card {
+  background: var(--cloud-white);
+  padding: 28px;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-soft);
+  transition: 0.25s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-6px);
+}
+
+.price-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.price-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.price-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.price-card li {
+  padding: 6px 0;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+}
+
+.price-card span {
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+/* Download Button */
+.download-btn {
+  display: block;
+  width: fit-content;
+  margin: 40px auto 0;
+  padding: 14px 28px;
+  background: var(--lavender);
+  border-radius: var(--radius-soft);
+  text-decoration: none;
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+}

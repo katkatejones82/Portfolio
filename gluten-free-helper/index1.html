@@ -1,0 +1,990 @@
+<html style="margin:0;padding:0;">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+(function(){
+  var s=document.createElement('style');
+  s.textContent = `
+    :root{
+      --bg:#fefcf8;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --accent:#ea580c;
+      --accent-soft:rgba(234,88,12,.14);
+      --accent2:#16a34a;
+      --accent2-soft:rgba(22,163,74,.14);
+      --warn:#d97706;
+      --warn-soft:rgba(217,119,6,.12);
+      --stop:#dc2626;
+      --stop-soft:rgba(220,38,38,.12);
+      --border:rgba(15,23,42,.08);
+      --shadow-sm:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.08);
+      --shadow-md:0 4px 12px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06);
+      --shadow-lg:0 12px 32px rgba(15,23,42,.10),0 4px 10px rgba(15,23,42,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:'Quicksand',system-ui,sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, var(--accent-soft), transparent 60%),
+        radial-gradient(700px 400px at 95% 0%, var(--accent2-soft), transparent 55%),
+        var(--bg);
+      color:var(--text);margin:0;line-height:1.65;
+    }
+    .page-wrap{max-width:72rem;margin:0 auto;padding:clamp(1rem,3vw,2rem)}
+    .hero{
+      background:linear-gradient(135deg,#fff7ed 0%,#f0fdf4 100%);
+      border:1px solid var(--border);border-radius:20px;
+      padding:clamp(1.5rem,4vw,2.5rem);margin-bottom:2rem;
+      box-shadow:var(--shadow-md);position:relative;overflow:hidden;
+    }
+    .hero::before{
+      content:"";position:absolute;right:-40px;top:-40px;
+      width:220px;height:220px;
+      background:radial-gradient(circle,var(--accent-soft),transparent 70%);
+      border-radius:50%;
+    }
+    .hero h1{
+      font-size:clamp(1.8rem,4.5vw,2.6rem);
+      font-weight:700;line-height:1.15;
+      margin:0 0 .5rem;letter-spacing:-.02em;
+    }
+    .hero h1 .grad{
+      background:linear-gradient(100deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero p{color:var(--muted);font-size:1.05rem;margin:0;max-width:42rem}
+    .disclaimer{
+      background:#fffbeb;border-left:4px solid var(--warn);
+      border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.5rem;
+      font-size:.93rem;color:#78350f;box-shadow:var(--shadow-sm);
+    }
+    .tabs{
+      display:flex;flex-wrap:wrap;gap:.5rem;
+      margin-bottom:1.5rem;padding-bottom:.75rem;
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;
+      background:rgba(254,252,248,.92);
+      backdrop-filter:blur(8px);z-index:10;
+    }
+    .tab{
+      padding:.6rem 1rem;border-radius:999px;
+      border:1.5px solid var(--border);background:var(--card);
+      color:var(--muted);cursor:pointer;
+      font-family:inherit;font-weight:600;font-size:.92rem;
+      transition:all .2s ease;
+      display:inline-flex;align-items:center;gap:.4rem;
+    }
+    .tab:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+    .tab.active{
+      background:var(--accent);color:#fff;border-color:var(--accent);
+      box-shadow:0 4px 14px rgba(234,88,12,.35);
+    }
+    .tab-content{display:none;animation:fadeIn .25s ease}
+    .tab-content.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .search-wrap{position:relative;margin-bottom:1.2rem}
+    .search-wrap svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted);width:20px;height:20px}
+    .search-bar{
+      width:100%;padding:.9rem 1.1rem .9rem 2.8rem;
+      border-radius:12px;border:1.5px solid var(--border);
+      background:var(--card);font-family:inherit;font-size:1rem;
+      color:var(--text);transition:border-color .2s,box-shadow .2s;
+      box-shadow:var(--shadow-sm);
+    }
+    .search-bar:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft),var(--shadow-sm)}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));
+      gap:1.1rem;margin:1rem 0;
+    }
+    .card{
+      background:var(--card);border-radius:16px;padding:1.3rem;
+      box-shadow:var(--shadow-md);border:1px solid var(--border);
+      transition:transform .25s,box-shadow .25s,border-color .25s;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .card.ok{border-top:5px solid var(--accent2)}
+    .card.warn{border-top:5px solid var(--warn)}
+    .card.stop{border-top:5px solid var(--stop)}
+    .card.info{border-top:5px solid var(--accent)}
+    .card h3{
+      font-size:1.15rem;font-weight:700;margin:0 0 .7rem;
+      display:flex;align-items:center;gap:.5rem;
+    }
+    .card.ok h3{color:var(--accent2)}
+    .card.warn h3{color:var(--warn)}
+    .card.stop h3{color:var(--stop)}
+    .card.info h3{color:var(--accent)}
+    .card ul{padding-left:1.3rem;margin:.2rem 0 0;display:flex;flex-direction:column;gap:.4rem}
+    .card li{font-size:.95rem}
+    .card h4{font-size:1rem;font-weight:700;margin:.9rem 0 .4rem;color:var(--text)}
+    .highlight{background:#fef08a;padding:.05rem .3rem;border-radius:4px;font-weight:600}
+    h2{
+      font-size:1.3rem;font-weight:700;
+      margin:1.6rem 0 .8rem;padding-bottom:.5rem;
+      border-bottom:2px solid var(--border);
+      display:flex;align-items:center;gap:.55rem;
+      letter-spacing:-.01em;
+    }
+    h2 svg{color:var(--accent);width:22px;height:22px;flex-shrink:0}
+    .calc-row,.conv-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+    .calc-row label,.conv-row label{font-weight:600}
+    .calc-row input,.conv-row input,select,textarea{
+      padding:.7rem .9rem;border-radius:10px;
+      border:1.5px solid var(--border);font-family:inherit;
+      font-size:1rem;background:var(--card);
+      box-shadow:var(--shadow-sm);color:var(--text);
+    }
+    .calc-row input,.conv-row input{width:9rem}
+    select{width:auto;min-width:10rem}
+    textarea{width:100%;min-height:90px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .btn-primary{
+      padding:.7rem 1.3rem;background:var(--accent);color:#fff;
+      border:none;border-radius:10px;cursor:pointer;
+      font-family:inherit;font-weight:600;font-size:.95rem;
+      transition:all .2s;box-shadow:0 4px 12px rgba(234,88,12,.3);
+    }
+    .btn-primary:hover{background:#c2410c;transform:translateY(-1px);box-shadow:0 6px 18px rgba(234,88,12,.4)}
+    .btn-secondary{
+      padding:.6rem 1.1rem;background:var(--card);color:var(--text);
+      border:1.5px solid var(--border);border-radius:10px;cursor:pointer;
+      font-family:inherit;font-weight:600;font-size:.9rem;
+      transition:all .2s;
+    }
+    .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .result{
+      background:linear-gradient(135deg,#fff7ed,#f0fdf4);
+      border:1px solid var(--border);border-radius:14px;
+      padding:1.2rem;margin-top:1rem;display:none;
+      box-shadow:var(--shadow-sm);
+    }
+    .result.show{display:block}
+    .result h4{margin:0 0 .6rem;color:var(--accent);font-size:1.05rem;font-weight:700}
+    .result ul{padding-left:1.3rem;margin:.3rem 0;display:flex;flex-direction:column;gap:.3rem}
+    .swap-block,.trouble-item,.flour-item{
+      background:var(--card);border-radius:14px;
+      padding:1.1rem 1.2rem;margin-bottom:.8rem;
+      border:1px solid var(--border);border-left:4px solid var(--accent);
+      box-shadow:var(--shadow-sm);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .swap-block:hover,.trouble-item:hover,.flour-item:hover{transform:translateX(3px);box-shadow:var(--shadow-md)}
+    .swap-block strong,.trouble-item strong,.flour-item strong{color:var(--accent);font-size:1rem}
+    .swap-block p,.trouble-item p,.flour-item p{margin:.35rem 0 0;font-size:.94rem}
+    .flour-item .brand{font-weight:700;color:var(--accent2)}
+    .flour-item .note{font-size:.88rem;color:var(--muted);margin-top:.25rem}
+    .remember{
+      background:var(--accent-soft);border-left:4px solid var(--accent);
+      border-radius:10px;padding:.85rem 1rem;margin:1rem 0;
+      font-size:.93rem;
+    }
+    .remember strong{color:var(--accent)}
+    .status-mark{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:22px;height:22px;border-radius:50%;
+      font-weight:700;font-size:13px;color:#fff;
+      margin-right:.45rem;flex-shrink:0;
+    }
+    .status-mark.ok{background:var(--accent2)}
+    .status-mark.warn{background:var(--warn)}
+    .status-mark.stop{background:var(--stop)}
+    .list-head{
+      font-weight:700;color:var(--text);
+      margin:.8rem 0 .3rem;padding-top:.5rem;
+      border-top:1px dashed var(--border);
+    }
+    .list-head:first-child{margin-top:0;padding-top:0;border-top:none}
+    .converter-box{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:16px;padding:1.3rem;box-shadow:var(--shadow-md);
+    }
+    .converter-output{
+      background:#f8fafc;border:1px dashed var(--border);
+      border-radius:10px;padding:1rem;margin-top:1rem;
+      font-family:inherit;font-size:.95rem;white-space:pre-wrap;
+    }
+    .swap-match{
+      background:var(--accent2-soft);border-left:3px solid var(--accent2);
+      padding:.5rem .8rem;border-radius:6px;margin:.4rem 0;
+      font-size:.93rem;
+    }
+    .swap-match strong{color:var(--accent2)}
+    .quantity-advice{
+      background:var(--warn-soft);border-left:3px solid var(--warn);
+      padding:.5rem .8rem;border-radius:6px;margin:.4rem 0;
+      font-size:.9rem;color:#78350f;
+    }
+    .quantity-advice strong{color:#92400e}
+    .weight-note{
+      display:inline-block;
+      background:var(--accent-soft);color:var(--accent);
+      padding:.15rem .5rem;border-radius:4px;
+      font-size:.8rem;font-weight:700;margin-left:.4rem;
+    }
+    @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  `;
+  document.head.appendChild(s);
+})();
+</script>
+
+<div class="page-wrap">
+
+  <div class="hero">
+    <h1>Gluten-Free <span class="grad">Helper</span></h1>
+    <p>Clear guidance on foods you can eat, baking help, ready-made flours, eating out safely, and converting recipes.</p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Important:</strong> This website is a guide only — it is not medical advice. Always check with your doctor, dietitian, or Coeliac UK if you are unsure. Get tested by your GP — what feels like intolerance can sometimes be coeliac disease. "Certified gluten-free" means the food meets the safe standard of ≤ 20 parts per million.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="food">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+      Food Guide
+    </button>
+    <button class="tab" data-tab="baking">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      Baking
+    </button>
+    <button class="tab" data-tab="eatout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+      Eating Out
+    </button>
+    <button class="tab" data-tab="convert">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      Recipe Swaps
+    </button>
+  </div>
+
+  <!-- ============ FOOD GUIDE ============ -->
+  <div class="tab-content active" id="food">
+    <div class="remember">
+      <strong>Remember:</strong> Gluten is found in wheat, barley, and rye. These three grains — and anything made from them — are the ones you need to avoid.
+    </div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-bar" id="food-search" placeholder="Search for a food — e.g. oats, soy, couscous">
+    </div>
+
+    <div class="grid">
+      <div class="card ok">
+        <h3><span class="status-mark ok">✓</span> Foods you can eat</h3>
+        <ul id="safe-list">
+          <div class="list-head">Grains and starches</div>
+          <li>Rice — white, brown, basmati, wild, and rice noodles</li>
+          <li>Corn / maize — polenta, cornmeal, tortillas, grits</li>
+          <li><strong>Buckwheat</strong> — safe to eat, even though it has "wheat" in its name</li>
+          <li>Quinoa, millet, amaranth, sorghum, teff</li>
+          <li>Potato and sweet potato flour and starch</li>
+          <li>Tapioca / cassava, arrowroot, sago</li>
+
+          <div class="list-head">Protein and dairy</div>
+          <li>Pulses, lentils, chickpeas, and plain dried beans</li>
+          <li>Fresh unseasoned meat, fish, poultry, and eggs</li>
+          <li>Plain nuts, seeds, and pure nut butters</li>
+          <li>Milk, cream, butter, natural yoghurt, and hard cheeses</li>
+
+          <div class="list-head">Fruit, vegetables, and basics</div>
+          <li>All plain fruit and vegetables — fresh, frozen, or canned in water</li>
+          <li>Pure oils, ghee, lard, sugar, honey, salt, pepper, and single herbs or spices</li>
+          <li>Water, fruit juice, tea, coffee, wine, cider, and standard spirits</li>
+        </ul>
+      </div>
+
+      <div class="card warn">
+        <h3><span class="status-mark warn">?</span> Check every time</h3>
+        <ul id="check-list">
+          <li><strong>Oats</strong> — naturally safe, but <em>must say "gluten-free"</em> on the packet to be sure they are not contaminated</li>
+          <li>Regular soy sauce, stock cubes, and gravy granules</li>
+          <li>Marinades, dressings, BBQ sauce, hoisin sauce, and oyster sauce</li>
+          <li>Sausages, burgers, pâtés, deli meats, and processed fish products</li>
+          <li>Crisps, snack bars, chocolates, breakfast cereals, and flavoured milks</li>
+          <li>Ice cream cones, puddings, tinned soups, and mixed spice blends</li>
+          <li>Ingredients called modified starch, dextrin, maltodextrin, or "flavourings"</li>
+          <li>Labels that say "may contain wheat" or "made on shared equipment"</li>
+          <li>Flavoured drinks, barley water, and some craft alcohol mixes</li>
+        </ul>
+      </div>
+
+      <div class="card stop">
+        <h3><span class="status-mark stop">✗</span> Foods you must not eat</h3>
+        <ul id="avoid-list">
+          <div class="list-head">Wheat — all forms</div>
+          <li>Wheat flour, bread, pasta, pastry, biscuits, and cakes</li>
+          <li>Couscous, bulgur, semolina, durum, spelt, kamut, farro, einkorn, and triticale</li>
+
+          <div class="list-head">Barley</div>
+          <li>Pearl barley, malt, malt vinegar, malt extract, and malt syrup</li>
+          <li>Beer, ale, stout, lager, and some whisky blends</li>
+
+          <div class="list-head">Rye</div>
+          <li>Rye flour, rye bread, crispbreads, and pumpernickel</li>
+
+          <div class="list-head">Other foods to avoid</div>
+          <li>Breaded, battered, or crumb-coated foods</li>
+          <li>Traditional thickened gravies, pies, and sausage rolls</li>
+          <li>Products labelled "gluten-removed wheat" or "low-gluten" — these do not meet the strict safe standard</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="remember">
+      <strong>How to check a label:</strong><br>
+      1. Find the ingredients list or allergy information on the packet<br>
+      2. Look for the words "gluten-free" or the crossed-grain logo<br>
+      3. If you see these, the food meets the safe standard<br>
+      4. If you are unsure, ask someone who can help you check
+    </div>
+  </div>
+
+  <!-- ============ BAKING ============ -->
+  <div class="tab-content" id="baking">
+    <div class="remember">
+      <strong>Remember:</strong> Wheat flour has gluten, which acts like a stretchy net that holds cakes together. Gluten-free flours do not have this net, so you need to <strong>mix different flours</strong> and add a <strong>binder</strong>.
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Flours and what they do</h2>
+    <div class="grid">
+      <div class="card ok">
+        <h3><span class="status-mark ok">✓</span> Base flours — about 60% of your blend</h3>
+        <ul>
+          <li><strong>Superfine white rice flour</strong> — neutral taste, low cost, good base</li>
+          <li><strong>Sorghum flour</strong> — closest to wheat in taste and texture; the best upgrade</li>
+          <li>Brown rice flour, buckwheat flour, and teff flour — nuttier, stronger flavours</li>
+          <li>Certified gluten-free oat flour — softens the crumb; use no more than 25% of your total blend</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3><span class="status-mark warn">?</span> Starches — about 40% of your blend</h3>
+        <ul>
+          <li><strong>Tapioca starch</strong> — adds elasticity, chew, and a crisp crust</li>
+          <li><strong>Potato starch</strong> — keeps baked goods moist for longer. <em>Note: this is not the same as potato flour.</em></li>
+          <li>Cornstarch and arrowroot — clean taste, lighter crumb</li>
+        </ul>
+      </div>
+      <div class="card stop">
+        <h3><span class="status-mark stop">✗</span> Binders — the "glue"</h3>
+        <ul>
+          <li><strong>Xanthan gum:</strong> use ¼ tsp per cup of flour for cakes, or ½ tsp per cup for bread</li>
+          <li><strong>Psyllium husk powder:</strong> use ¾–1 tsp per cup. Works especially well for bread.</li>
+          <li>Ground flax or chia seeds mixed with water — nutty taste; best for cookies and flat bakes</li>
+          <li><em>If you buy a pre-mixed "all-purpose" gluten-free flour, check if it already contains binder. If it does, do not add extra.</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM9 5h6v2H9V5z"/></svg>Ready-made gluten-free flours to buy</h2>
+    <p style="color:var(--muted);margin-top:-.3rem">You do not have to mix your own blend every time. These ready-made flours are widely available in UK supermarkets and health food shops.</p>
+
+    <div class="flour-item" style="border-left-color:var(--accent2)">
+      <strong><span class="brand">Gluten-Free Plain Flour</span></strong>
+      <p><strong>What it is:</strong> A pre-mixed blend of gluten-free flours and starches. It replaces plain wheat flour <strong>gram for gram</strong> in most recipes.<br>
+      <strong>Brands to look for:</strong> Doves Farm Gluten-Free Plain White Flour, Freee by Doves Farm, Juvela Gluten-Free Flour Mix, ASDA Free From Plain Flour, Tesco Free From Plain Flour.<br>
+      <span class="note">Note: Most plain GF blends do NOT include raising agents. You will need to add baking powder or bicarbonate of soda separately. You may also need to add a binder like xanthan gum — check the packet.</span></p>
+    </div>
+
+    <div class="flour-item" style="border-left-color:var(--accent)">
+      <strong><span class="brand">Gluten-Free Self-Raising Flour</span></strong>
+      <p><strong>What it is:</strong> A pre-mixed blend that already includes raising agents (baking powder). Use <strong>the same weight</strong> as ordinary self-raising flour.<br>
+      <strong>Brands to look for:</strong> Doves Farm Gluten-Free Self-Raising White Flour, Freee by Doves Farm Self-Raising, ASDA Free From Self-Raising Flour, Tesco Free From Self-Raising Flour.<br>
+      <span class="note">Note: Check the packet to see if binder is already included. If not, add ¼ tsp xanthan gum per cup of flour for cakes and muffins.</span></p>
+    </div>
+
+    <div class="flour-item" style="border-left-color:var(--warn)">
+      <strong><span class="brand">All-Purpose / Measure-for-Measure Blends</span></strong>
+      <p><strong>What it is:</strong> These usually include binder already, so you can replace wheat flour <strong>gram for gram</strong> without adding anything extra.<br>
+      <strong>Brands to look for:</strong> King Arthur Measure-for-Measure Gluten-Free Flour, Bob's Red Mill 1-to-1 Gluten-Free Baking Flour, Doves Farm Gluten-Free All-Purpose.<br>
+      <span class="note">Note: These are the easiest option for beginners. Always check the label — if it says "already contains xanthan gum," do not add more.</span></p>
+    </div>
+
+    <div class="flour-item" style="border-left-color:#7c3aed">
+      <strong><span class="brand">Specialist Bread Flours</span></strong>
+      <p><strong>What it is:</strong> Blends designed specifically for bread-making, usually with extra binders or ingredients to help with rise and texture. Use the <strong>same weight</strong> as wheat bread flour.<br>
+      <strong>Brands to look for:</strong> Doves Farm Gluten-Free Bread Flour, Juvela Gluten-Free Bread Mix, Freee by Doves Farm Bread Flour.<br>
+      <span class="note">Note: Follow the packet instructions carefully — bread blends often need more liquid or yeast than wheat recipes.</span></p>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="12" y2="18"/></svg>Flour blend calculator</h2>
+    <p style="color:var(--muted);margin-top:-.3rem">If you want to mix your own, type how much blend you need in grams. The calculator works out the exact amounts for you.</p>
+    <div class="calc-row">
+      <label>I need:</label>
+      <input type="number" id="calc-grams" value="200" min="50" step="50">
+      <span style="color:var(--muted)">grams</span>
+      <button class="btn-primary" id="calc-btn">Calculate</button>
+    </div>
+    <div class="result" id="calc-result">
+      <h4>Your blend — 60% rice, 20% tapioca, 20% potato starch</h4>
+      <ul id="calc-breakdown"></ul>
+      <p style="margin:.6rem 0 0"><strong>Binder to add:</strong> <span id="calc-binder" style="color:var(--accent);font-weight:600"></span></p>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Key baking rules</h2>
+    <div class="card info">
+      <ul>
+        <li><strong>Weigh your ingredients in grams.</strong> Cup measurements can vary by 20% or more, which makes a big difference to your result.</li>
+        <li><strong>Rest the batter or dough for 15–30 minutes</strong> before baking. Gluten-free flours absorb liquid slowly, and the mixture will thicken as it rests.</li>
+        <li><strong>Bake at the same temperature, or 10–15°C higher,</strong> than the original recipe. The centre of gluten-free bakes thickens more slowly than wheat versions.</li>
+        <li><strong>Check that the centre is firm</strong> before taking it out. A skewer should come out clean. If the centre is still soft, the bake may sink when it cools.</li>
+        <li><strong>Start with simple bakes first</strong> — cookies, pancakes, and muffins are more forgiving than cakes or bread. Build your confidence gradually.</li>
+      </ul>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Troubleshooting</h2>
+    <div class="trouble-item" style="border-left-color:var(--stop)">
+      <strong>Your bake crumbles or falls apart</strong>
+      <p><strong>Possible causes:</strong> Not enough binder; too much starch in your blend; over-baked; cut while still warm.<br>
+      <strong>Fix:</strong> Add ¼ tsp more xanthan gum next time. Check your blend ratio. Let it cool completely before cutting.</p>
+    </div>
+    <div class="trouble-item" style="border-left-color:var(--warn)">
+      <strong>Your bake is dense and does not rise</strong>
+      <p><strong>Possible causes:</strong> Used only one type of flour; binder forgotten; mixture too dry; raising agents old.<br>
+      <strong>Fix:</strong> Use a proper flour blend. Check you added binder. Add a little extra liquid or ¼ tsp extra baking powder.</p>
+    </div>
+    <div class="trouble-item" style="border-left-color:var(--accent)">
+      <strong>The centre is gummy or sticky</strong>
+      <p><strong>Possible causes:</strong> Too much xanthan gum; under-baked; liquid ratio too high.<br>
+      <strong>Fix:</strong> Reduce xanthan gum next time. Bake longer at 160–170°C fan. If you have a thermometer, the centre should reach about 97–99°C.</p>
+    </div>
+    <div class="trouble-item" style="border-left-color:var(--accent2)">
+      <strong>The middle sinks</strong>
+      <p><strong>Possible causes:</strong> Too much liquid; did not rest the mixture; oven opened too early.<br>
+      <strong>Fix:</strong> Reduce liquid slightly. Rest the batter. Keep the oven closed for the first two-thirds of baking time.</p>
+    </div>
+    <div class="trouble-item" style="border-left-color:#7c3aed">
+      <strong>You still feel unwell after eating</strong>
+      <p><strong>Possible cause:</strong> Cross-contamination. Tiny bits of gluten can stick to toasters, boards, utensils, or flour dust in the air.<br>
+      <strong>Fix:</strong> Use a dedicated gluten-free toaster. Wash all utensils and surfaces thoroughly before you start. Use only certified gluten-free oats.</p>
+    </div>
+  </div>
+
+  <!-- ============ EATING OUT ============ -->
+  <div class="tab-content" id="eatout">
+    <div class="remember">
+      <strong>Remember:</strong> When eating out, always tell staff clearly that you cannot eat gluten. It is a health need, not a preference.
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>What to say</h2>
+    <div class="card info">
+      <p style="font-weight:600;margin:0 0 .5rem">Use these exact words when you order:</p>
+      <p style="background:#fff;padding:.8rem 1rem;border-radius:10px;border-left:3px solid var(--accent);margin:0">
+        "I need gluten-free food please. I cannot eat wheat, barley, or rye, and even small amounts can make me unwell. Could you please check that my food is prepared separately?"
+      </p>
+      <p style="margin:.6rem 0 0;font-size:.93rem;color:var(--muted)">If staff seem unsure, ask to speak to the manager or chef. If you are still not confident the food will be safe, choose somewhere else or have something you know is safe.</p>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Things to watch out for</h2>
+    <div class="grid">
+      <div class="card warn">
+        <h3><span class="status-mark warn">?</span> Common hidden risks</h3>
+        <ul>
+          <li><strong>Shared fryers or oil</strong> — even a "separate basket" is not safe if the oil is shared</li>
+          <li>Thickeners in sauces, soups, and gravies — often made with wheat flour</li>
+          <li>Soy sauce, marinades, stock cubes, and dressings</li>
+          <li>Breadcrumbs, croutons, and batter coatings</li>
+          <li>Malt vinegar, barley-based drinks, beer, and ale</li>
+          <li>Sausages and burgers — many have wheat-based fillers called "rusk"</li>
+          <li>Shared chopping boards, utensils, or toasters</li>
+        </ul>
+      </div>
+      <div class="card ok">
+        <h3><span class="status-mark ok">✓</span> Safer choices</h3>
+        <ul>
+          <li><strong>Italian:</strong> Risotto, grilled meat or fish, plain antipasto, gluten-free pasta or pizza (ask for separate preparation)</li>
+          <li><strong>Indian:</strong> Rice, biryani, lentil and chickpea curries, tandoori dishes, poppadoms (check they are pure rice or lentil)</li>
+          <li><strong>Mexican:</strong> Corn tortillas and chips, rice bowls, fresh salsa, and guacamole</li>
+          <li><strong>Thai and Vietnamese:</strong> Rice noodles, jasmine rice, and fresh herbs — always confirm the sauces are gluten-free</li>
+          <li><strong>Pub food:</strong> Jacket potatoes with safe fillings, plain grilled meat or fish, salad with oil and vinegar dressing</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Cuisine quick guide</h2>
+    <div class="grid">
+      <div class="swap-block" style="border-left-color:var(--accent2)">
+        <strong>Chinese and East Asian</strong>
+        <p>✅ Plain steamed rice, simple stir-fries<br>⚠️ Regular soy sauce, egg noodles, wonton and dim sum wrappers<br>↪ Ask for rice noodles or vermicelli instead. Ask for tamari instead of soy sauce.</p>
+      </div>
+      <div class="swap-block" style="border-left-color:var(--warn)">
+        <strong>Pub, burgers, fish and chips</strong>
+        <p>✅ Jacket potatoes, plain grilled meat or fish<br>⚠️ Buns, batter, gravy, chips cooked in the same oil as battered food<br>↪ Ask for a lettuce wrap or gluten-free bun. Ask for chips from a dedicated fryer.</p>
+      </div>
+      <div class="swap-block" style="border-left-color:var(--accent)">
+        <strong>Mediterranean and Greek</strong>
+        <p>✅ Mezze (hummus, tzatziki, olives), kebabs, plain rice<br>⚠️ Pita bread, couscous, bulgur wheat in tabbouleh<br>↪ Ask for quinoa or rice salad instead. Dress your food with olive oil and lemon.</p>
+      </div>
+    </div>
+
+    <div class="remember">
+      <strong>Cross-contamination:</strong> Gluten can be hard to see completely — tiny bits can stick to surfaces and utensils. Even a very small amount can cause a reaction. When eating out, it is reasonable to ask for food to be prepared separately and with clean utensils.
+    </div>
+  </div>
+
+  <!-- ============ RECIPE SWAPS & CONVERTER ============ -->
+  <div class="tab-content" id="convert">
+    <div class="remember">
+      <strong>Remember:</strong> Only three grain families contain gluten — wheat, barley, and rye. When converting a recipe, find these ingredients and replace them with gluten-free alternatives. <strong>Always weigh in grams for accuracy.</strong>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ingredient swaps and quantities</h2>
+    <div class="grid">
+      <div class="card">
+        <h3 style="color:var(--accent)">Flours and thickeners</h3>
+        <ul style="margin-top:.4rem">
+          <li><strong>Plain or all-purpose flour</strong> → use the <strong>same weight</strong> of gluten-free plain flour blend or our 60/20/20 mix. If using cups, you may need slightly less by volume (about 90% of the cup amount) — but weighing is much better. Add binder if your blend does not include it.</li>
+          <li><strong>Self-raising flour</strong> → use the <strong>same weight</strong> of gluten-free self-raising flour, or add 2 tsp baking powder per 150 g of gluten-free plain flour.</li>
+          <li><strong>Wheat flour in a roux or slurry</strong> → use corn, potato, or tapioca starch. Use only <strong>½ to ¾ of the weight</strong> of flour the recipe asks for — starches thicken more strongly.</li>
+          <li><strong>Breadcrumbs or panko</strong> → use the <strong>same volume or weight</strong> of crushed certified gluten-free cornflakes, rice crackers, or rice crumbs.</li>
+          <li><strong>Soy sauce</strong> → use the <strong>same amount</strong> of tamari or coconut aminos (check label is gluten-free).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent2)">Grains and other ingredients</h3>
+        <ul style="margin-top:.4rem">
+          <li><strong>Wheat pasta or noodles</strong> → use the <strong>same dry weight</strong> of brown rice, red lentil, chickpea, quinoa, or 100% buckwheat pasta. Check cooking times — gluten-free pasta can cook faster.</li>
+          <li><strong>Couscous or bulgur</strong> → use the <strong>same dry weight</strong> of quinoa, rice, or millet.</li>
+          <li><strong>Ordinary oats</strong> → use the <strong>same amount</strong> of <strong>certified gluten-free oats</strong> only.</li>
+          <li><strong>Beer, ale, or malt-based drinks</strong> → use the <strong>same volume</strong> of cider, wine, spirits, or certified gluten-free beer.</li>
+          <li><strong>Malt vinegar</strong> → use the <strong>same amount</strong> of cider vinegar, white wine vinegar, or rice vinegar.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NEW: Quantity advice box -->
+    <div class="card info" style="margin-top:1rem">
+      <h3 style="color:var(--accent)">Key rules for converting quantities</h3>
+      <ul style="margin-top:.4rem">
+        <li><strong>Weigh in grams, not cups.</strong> Gluten-free flours have different densities to wheat flour. Cup measurements can be inaccurate by 20% or more. Grams are always reliable.</li>
+        <li><strong>For flour: use the same weight.</strong> If a recipe says "200 g plain flour," use 200 g of gluten-free flour blend. Do not add extra flour unless the mixture feels too wet after resting.</li>
+        <li><strong>For starch thickeners: use LESS.</strong> Corn, potato, and tapioca starch thicken more strongly than wheat flour. Use only <strong>50–75% of the weight</strong> the recipe asks for when replacing flour in a sauce or gravy.</li>
+        <li><strong>Liquid: you may need slightly MORE.</strong> Gluten-free flour blends absorb liquid differently. After resting your batter for 15–30 minutes, if it feels too thick, add a little extra milk or water — about 5–10% more than the original recipe.</li>
+        <li><strong>Rest the mixture.</strong> Always let gluten-free batter or dough rest for 15–30 minutes before baking. The flours absorb liquid slowly, and the true thickness only shows after resting.</li>
+      </ul>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Recipe converter</h2>
+    <p style="color:var(--muted);margin-top:-.3rem">Type or paste your recipe ingredients below. The tool will find gluten-containing ingredients, suggest swaps, and advise on quantities.</p>
+
+    <div class="converter-box">
+      <label style="font-weight:600;display:block;margin-bottom:.5rem">Your recipe ingredients:</label>
+      <textarea id="recipe-input" placeholder="Example:&#10;200g plain flour&#10;2 tsp baking powder&#10;25g butter (for roux)&#10;300ml milk&#10;1 tbsp soy sauce">200g plain flour
+2 tsp baking powder
+25g butter (for roux)
+300ml milk
+1 tbsp soy sauce
+100g couscous</textarea>
+
+      <div class="conv-row" style="margin-top:.5rem">
+        <button class="btn-primary" id="convert-btn">Convert to gluten-free</button>
+        <button class="btn-secondary" id="clear-btn">Clear</button>
+      </div>
+
+      <div id="converter-output" class="converter-output" style="display:none">
+        <strong style="color:var(--accent);display:block;margin-bottom:.5rem">Converted ingredients:</strong>
+        <div id="converted-list"></div>
+        <div id="converter-notes" style="margin-top:.8rem"></div>
+      </div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>How to adjust your cooking</h2>
+    <div class="grid">
+      <div class="swap-block">
+        <strong>Sauces and savoury cooking</strong>
+        <p>Starches thicken faster and more clearly than wheat flour. Use only <strong>50–75% of the weight</strong> of starch compared to the flour in the original recipe. Mix the starch powder with a little cold liquid first, then whisk it into your hot dish. Let the sauce rest for a minute and check the thickness before adding more starch.</p>
+      </div>
+      <div class="swap-block">
+        <strong>Cakes, muffins, and batter-based bakes</strong>
+        <p>Use the <strong>same weight</strong> of gluten-free flour blend as the wheat flour in the recipe. Gluten-free blends are heavier, so you may need to add about <strong>5–10% more liquid</strong>, egg, or yoghurt. Adding an extra ¼ teaspoon of baking powder per cup of flour can also help. Always rest the batter for 15–30 minutes before baking — this is when the flours absorb liquid and the true thickness shows.</p>
+      </div>
+    </div>
+
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Example — White sauce (Béchamel)</h2>
+    <div class="card">
+      <div class="grid" style="margin:.5rem 0;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))">
+        <div style="padding:.8rem;background:var(--stop-soft);border-radius:10px;border:1px solid rgba(220,38,38,.15)">
+          <strong style="color:var(--stop)">Original recipe</strong>
+          <p style="margin:.3rem 0;font-size:.92rem">Melt 25 g butter. Stir in <strong>25 g plain flour</strong> and cook for 2–3 minutes. Gradually pour in 300 ml milk, whisking all the time. Season and simmer until thickened.</p>
+        </div>
+        <div style="padding:.8rem;background:var(--accent2-soft);border-radius:10px;border:1px solid rgba(22,163,74,.2)">
+          <strong style="color:var(--accent2)">Gluten-free version</strong>
+          <p style="margin:.3rem 0;font-size:.92rem">Melt 25 g butter. Whisk in <strong>15–20 g corn, potato, or tapioca starch</strong> (about 60–75% of the original flour weight). Gradually pour in 300 ml milk. It will thicken quickly — do not boil hard. Season to taste. Add a tiny pinch of xanthan gum if you want a thicker coating.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // Tabs
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+      document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});
+      t.classList.add('active');
+      document.getElementById(t.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Food search
+  var searchInput = document.getElementById('food-search');
+  var allItems = document.querySelectorAll('#safe-list li, #check-list li, #avoid-list li');
+  searchInput.addEventListener('input',function(e){
+    var q = e.target.value.trim().toLowerCase();
+    allItems.forEach(function(el){
+      var txt = el.textContent.toLowerCase();
+      var show = !q || txt.indexOf(q) !== -1;
+      el.style.display = show ? '' : 'none';
+      if(show && q){
+        var safe = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+        el.innerHTML = el.textContent.replace(new RegExp('('+safe+')','gi'),'<span class="highlight">$1</span>');
+      } else if(!q){
+        el.innerHTML = el.textContent;
+      }
+    });
+  });
+
+  // Flour calculator
+  var calcBtn = document.getElementById('calc-btn');
+  var gramsIn = document.getElementById('calc-grams');
+  var outDiv = document.getElementById('calc-result');
+  var list = document.getElementById('calc-breakdown');
+  var bindInfo = document.getElementById('calc-binder');
+
+  function runCalc(){
+    var total = parseInt(gramsIn.value) || 200;
+    var r = Math.round(total * 0.6);
+    var ta = Math.round(total * 0.2);
+    var po = Math.round(total * 0.2);
+    list.innerHTML =
+      '<li><strong>White rice flour:</strong> ' + r + ' g</li>' +
+      '<li><strong>Tapioca starch:</strong> ' + ta + ' g</li>' +
+      '<li><strong>Potato starch:</strong> ' + po + ' g</li>' +
+      '<li style="color:var(--muted)">Total: ' + (r+ta+po) + ' g</li>';
+    var cups = total / 130;
+    bindInfo.textContent = (cups * 0.25).toFixed(2) + ' tsp xanthan gum, or ' + (cups * 0.75).toFixed(2) + ' tsp fine psyllium husk powder';
+    outDiv.classList.add('show');
+  }
+  calcBtn.addEventListener('click', runCalc);
+  runCalc();
+
+  // ===== Recipe converter with quantity advice =====
+  var swapDatabase = [
+    {
+      patterns: [/plain\s*flour/i, /all\s*purpose\s*flour/i, /ap\s*flour/i, /wheat\s*flour/i],
+      type: 'flour',
+      swap: function(amt, unit){
+        var qtyAdvice = '';
+        if(unit && unit.match(/g|gram|kg|ounce|lb|pound/i)){
+          qtyAdvice = 'Use the SAME weight — ' + amt + ' ' + unit + ' of gluten-free plain flour blend';
+        } else if(unit && unit.match(/cup/i)){
+          qtyAdvice = 'Use about 90% of this volume, or WEIGH instead — ' + amt + ' ' + unit + ' wheat flour ≈ ' + amt + ' cups GF blend by weight (≈ ' + (parseFloat(amt)*120) + ' g)';
+        } else {
+          qtyAdvice = 'Use the same WEIGHT in grams of gluten-free plain flour blend';
+        }
+        return {
+          text: amt + (unit?' '+unit:'') + ' gluten-free plain flour blend (or our 60/20/20 mix)',
+          quantityAdvice: qtyAdvice + '. Weighing in grams is always more accurate than cups.',
+          extra: 'Add ¼ tsp xanthan gum per cup of flour if your blend does not already include it. Rest batter 15–30 min — GF flour absorbs slowly.'
+        };
+      }
+    },
+    {
+      patterns: [/self\s*raising\s*flour/i, /self\s*rising\s*flour/i, /sr\s*flour/i],
+      type: 'flour',
+      swap: function(amt, unit){
+        var qtyAdvice = '';
+        if(unit && unit.match(/g|gram|kg|ounce|lb|pound/i)){
+          qtyAdvice = 'Use the SAME weight — ' + amt + ' ' + unit + ' of gluten-free self-raising flour';
+        } else {
+          qtyAdvice = 'Use the same WEIGHT in grams of gluten-free self-raising flour';
+        }
+        return {
+          text: amt + (unit?' '+unit:'') + ' gluten-free self-raising flour',
+          quantityAdvice: qtyAdvice,
+          extra: 'Check packet — add ¼ tsp xanthan gum per cup if binder is not already included.'
+        };
+      }
+    },
+    {
+      patterns: [/breadcrumbs?/i, /panko/i],
+      type: 'other',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' crushed certified gluten-free cornflakes or rice crackers',
+          quantityAdvice: 'Use the SAME volume or weight — gluten-free breadcrumbs work 1:1.',
+          extra: 'You can also use certified gluten-free rice crumbs or almond meal.'
+        };
+      }
+    },
+    {
+      patterns: [/soy\s*sauce/i],
+      type: 'other',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' tamari or coconut aminos',
+          quantityAdvice: 'Use the SAME amount — 1:1 swap.',
+          extra: 'Check the label says "gluten-free".'
+        };
+      }
+    },
+    {
+      patterns: [/couscous/i],
+      type: 'grain',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' quinoa or rice (dry weight)',
+          quantityAdvice: 'Use the SAME dry weight. Quinoa expands when cooked similarly to couscous.',
+          extra: 'Cauliflower rice also works well as a lighter alternative.'
+        };
+      }
+    },
+    {
+      patterns: [/bulgur/i],
+      type: 'grain',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' quinoa or millet (dry weight)',
+          quantityAdvice: 'Use the SAME dry weight. Rinse well before cooking.',
+          extra: ''
+        };
+      }
+    },
+    {
+      patterns: [/semolina/i],
+      type: 'flour',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' fine rice flour or polenta',
+          quantityAdvice: 'Use the SAME weight. Choose based on the texture your recipe needs — fine rice flour for smoothness, polenta for grit.',
+          extra: ''
+        };
+      }
+    },
+    {
+      patterns: [/(?<!gluten[-\s]free\s)(?<!certified\s)(?<!gf\s)oats?/i],
+      type: 'grain',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' certified gluten-free oats',
+          quantityAdvice: 'Use the SAME amount — cup for cup or gram for gram.',
+          extra: 'Ordinary oats are often contaminated with wheat during growing or milling.'
+        };
+      }
+    },
+    {
+      patterns: [/malt\s*vinegar/i],
+      type: 'other',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' cider vinegar or white wine vinegar',
+          quantityAdvice: 'Use the SAME amount — 1:1 swap.',
+          extra: 'Malt is made from barley and contains gluten.'
+        };
+      }
+    },
+    {
+      patterns: [/beer|ale|stout|lager/i],
+      type: 'liquid',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' cider, wine, or certified gluten-free beer',
+          quantityAdvice: 'Use the SAME volume — 1:1 swap.',
+          extra: 'Standard beer is made from barley and contains gluten.'
+        };
+      }
+    },
+    {
+      patterns: [/spelt|kamut|einkorn|farro|durum|triticale/i],
+      type: 'flour',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' gluten-free flour blend (rice-based)',
+          quantityAdvice: unit && unit.match(/g|gram|kg/i) ? 'Use the SAME weight in grams.' : 'Use the same WEIGHT in grams of gluten-free flour blend.',
+          extra: 'These are all types of wheat and contain gluten.'
+        };
+      }
+    },
+    {
+      patterns: [/rye/i],
+      type: 'flour',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' gluten-free flour blend or sorghum flour',
+          quantityAdvice: unit && unit.match(/g|gram|kg/i) ? 'Use the SAME weight — ' + amt + ' ' + unit + '.' : 'Use the same WEIGHT in grams.',
+          extra: 'Rye is one of the three gluten-containing grains.'
+        };
+      }
+    },
+    {
+      patterns: [/barley/i],
+      type: 'grain',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' rice or quinoa',
+          quantityAdvice: unit && unit.match(/g|gram|kg/i) ? 'Use the SAME dry weight — ' + amt + ' ' + unit + '.' : 'Use the same dry WEIGHT in grams.',
+          extra: 'Barley is one of the three gluten-containing grains.'
+        };
+      }
+    },
+    {
+      patterns: [/wheat\s*pasta|regular\s*pasta|white\s*pasta/i],
+      type: 'grain',
+      swap: function(amt, unit){
+        return {
+          text: amt + (unit?' '+unit:'') + ' brown rice or chickpea pasta (dry weight)',
+          quantityAdvice: 'Use the SAME DRY weight. Gluten-free pasta does not expand as much as wheat pasta, so you may want slightly more (about 10%) if serving as a main dish.',
+          extra: 'Check cooking times — gluten-free pasta can cook faster and go mushy if overdone.'
+        };
+      }
+    },
+    {
+      patterns: [/roux/i, /flour\s*(for|in)\s*sauce|thickening\s*flour/i],
+      type: 'starch',
+      swap: function(amt, unit){
+        var numVal = parseFloat(amt);
+        var reduced = '';
+        if(!isNaN(numVal)){
+          reduced = 'Use about ' + (numVal * 0.6).toFixed(0) + (unit?' '+unit:'') + ' — roughly 60% of the original amount';
+        } else {
+          reduced = 'Use about 50–75% of the original amount';
+        }
+        return {
+          text: amt + (unit?' '+unit:'') + ' corn, potato, or tapioca starch',
+          quantityAdvice: reduced + '. Starches thicken more strongly than wheat flour.',
+          extra: 'Mix starch with a little cold liquid first before adding to hot sauce. It thickens very quickly.'
+        };
+      }
+    }
+  ];
+
+  var convertBtn = document.getElementById('convert-btn');
+  var clearBtn = document.getElementById('clear-btn');
+  var recipeInput = document.getElementById('recipe-input');
+  var converterOutput = document.getElementById('converter-output');
+  var convertedList = document.getElementById('converted-list');
+  var converterNotes = document.getElementById('converter-notes');
+
+  function parseLine(line){
+    var trimmed = line.trim();
+    if(!trimmed) return null;
+    var match = trimmed.match(/^([\d¼½¾⅓⅔\d./\s-]*?)\s*(g|gram|grams|kg|ml|millilitre|millilitres|l|litre|litres|tsp|teaspoon|teaspoons|tbsp|tablespoon|tablespoons|cup|cups|oz|ounce|ounces|lb|lbs|pound|pounds|pinch|pinches|dash)?\s*(.*)$/i);
+    if(match){
+      var amount = (match[1]||'').trim();
+      var unit = (match[2]||'').trim();
+      var ingredient = (match[3]||'').trim();
+      return {amount: amount, unit: unit, ingredient: ingredient, original: trimmed};
+    }
+    return {amount:'', unit:'', ingredient: trimmed, original: trimmed};
+  }
+
+  function findSwap(ingredient){
+    for(var i=0;i<swapDatabase.length;i++){
+      var entry = swapDatabase[i];
+      for(var j=0;j<entry.patterns.length;j++){
+        if(entry.patterns[j].test(ingredient)){
+          return entry;
+        }
+      }
+    }
+    return null;
+  }
+
+  function convertRecipe(){
+    var lines = recipeInput.value.split('\n');
+    var outputLines = [];
+    var extras = [];
+    var swapCount = 0;
+    var hasFlourSwap = false;
+    var hasStarchSwap = false;
+
+    lines.forEach(function(line){
+      var parsed = parseLine(line);
+      if(!parsed){
+        outputLines.push('');
+        return;
+      }
+
+      var swapEntry = findSwap(parsed.ingredient);
+      if(swapEntry){
+        var result = swapEntry.swap(parsed.amount, parsed.unit);
+        outputLines.push({
+          original: parsed.original,
+          swapped: result.text,
+          quantityAdvice: result.quantityAdvice,
+          changed: true,
+          type: swapEntry.type
+        });
+        if(result.extra && extras.indexOf(result.extra) === -1){
+          extras.push(result.extra);
+        }
+        if(swapEntry.type === 'flour') hasFlourSwap = true;
+        if(swapEntry.type === 'starch') hasStarchSwap = true;
+        swapCount++;
+      } else {
+        outputLines.push({
+          original: parsed.original,
+          swapped: parsed.original,
+          changed: false
+        });
+      }
+    });
+
+    // Render output
+    var html = '';
+    outputLines.forEach(function(item){
+      if(typeof item === 'string'){
+        html += '\n';
+        return;
+      }
+      if(item.changed){
+        html += '<div class="swap-match"><span style="color:var(--muted);text-decoration:line-through">' + item.original + '</span><br><strong>→ ' + item.swapped + '</strong></div>';
+        if(item.quantityAdvice){
+          html += '<div class="quantity-advice"><strong>Quantity:</strong> ' + item.quantityAdvice + '</div>';
+        }
+      } else {
+        html += '<div style="padding:.3rem 0">' + item.swapped + '</div>';
+      }
+    });
+
+    convertedList.innerHTML = html;
+
+    // Build notes
+    var notesHtml = '';
+    if(swapCount > 0){
+      notesHtml = '<strong style="color:var(--accent2)">General tips for this recipe:</strong><ul style="margin:.4rem 0 0 1.3rem">';
+      extras.forEach(function(note){
+        notesHtml += '<li style="font-size:.9rem">' + note + '</li>';
+      });
+      if(hasFlourSwap){
+        notesHtml += '<li style="font-size:.9rem"><strong>For baking:</strong> Weigh all ingredients in grams — this is much more accurate than cups. Rest batter or dough for 15–30 minutes before baking so the GF flours can absorb liquid properly.</li>';
+        notesHtml += '<li style="font-size:.9rem"><strong>Liquid adjustment:</strong> After resting, if the mixture feels too thick, add a little extra milk or water (about 5–10% more than the original recipe).</li>';
+      }
+      if(hasStarchSwap){
+        notesHtml += '<li style="font-size:.9rem"><strong>For sauces:</strong> Starches thicken much faster than wheat flour. Mix with cold liquid first, add to hot sauce, and stir briefly. Do not overcook.</li>';
+      }
+      notesHtml += '</ul>';
+    } else {
+      notesHtml = '<p style="color:var(--muted);margin:.4rem 0 0;font-size:.9rem">No gluten-containing ingredients found in this list. Always double-check individual ingredients like spice blends, stock cubes, or pre-mixed seasonings — they sometimes have hidden gluten.</p>';
+    }
+    converterNotes.innerHTML = notesHtml;
+
+    converterOutput.style.display = 'block';
+  }
+
+  convertBtn.addEventListener('click', convertRecipe);
+  clearBtn.addEventListener('click', function(){
+    recipeInput.value = '';
+    converterOutput.style.display = 'none';
+  });
+
+  // Auto-run converter on load
+  convertRecipe();
+})();
+</script>
+</html>

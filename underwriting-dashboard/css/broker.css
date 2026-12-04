@@ -1,0 +1,190 @@
+/* ==========================================
+   broker.css — Broker Log Page Styles
+========================================== */
+
+.broker-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.page-category {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.25rem 0;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+}
+
+.page-desc {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0 0 1.5rem 0;
+}
+
+.btn-new-entry {
+  background: #638ee0;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-new-entry:hover {
+  background: #4f7cd8;
+}
+
+/* ---------- Filter Bar ---------- */
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #6b7280;
+  border-radius: 0.125rem;
+  font-size: 0.875rem;
+  background: white;
+  color: #111827;
+  outline: none;
+  cursor: pointer;
+}
+
+.date-input-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.filter-date-input {
+  padding: 0.25rem 0.5rem;
+  padding-right: 1.75rem;
+  border: 1px solid #6b7280;
+  border-radius: 0.125rem;
+  font-size: 0.875rem;
+  background: white;
+  color: #111827;
+  outline: none;
+}
+
+.calendar-btn {
+  position: absolute;
+  right: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 0;
+}
+
+.btn-clear-filters {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: #374151;
+  transition: background-color 0.15s;
+}
+
+.btn-clear-filters:hover {
+  background: #f3f4f6;
+}
+
+/* ---------- Log Entries ---------- */
+.log-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.log-entry {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-type-line {
+  font-size: 0.9375rem;
+  color: #111827;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.entry-type-line span {
+  font-weight: 500;
+}
+
+.entry-datetime {
+  font-size: 0.9375rem;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.entry-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.375rem 0;
+}
+
+.entry-meta {
+  font-size: 0.9375rem;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.entry-meta strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.entry-body {
+  font-size: 0.9375rem;
+  color: #1f2937;
+  line-height: 1.6;
+  margin-bottom: 0.375rem;
+}
+
+.entry-footer {
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.empty-state {
+  padding: 2rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .broker-top-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

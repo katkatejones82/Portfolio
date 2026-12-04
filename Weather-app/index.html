@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-tertiary: #6b7280;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-card-strong: rgba(255, 255, 255, 0.85);
+            --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.1);
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            transition: background 0.8s ease, color 0.4s ease;
+            color: var(--text-primary);
+            line-height: 1.5;
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .weather-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .app-container { position: relative; z-index: 2; }
+
+        /* Rain Animation */
+        .rain-container { position: absolute; width: 100%; height: 100%; display: none; }
+        body.bg-rainy .rain-container, body.bg-stormy .rain-container { display: block; }
+        .rain {
+            position: absolute; width: 2px; height: 20px;
+            background: linear-gradient(transparent, rgba(174, 194, 224, 0.6));
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Snow Animation */
+        .snow-container { position: absolute; width: 100%; height: 100%; display: none; }
+        body.bg-snowy .snow-container { display: block; }
+        .snow {
+            position: absolute; width: 8px; height: 8px;
+            background: white; border-radius: 50%;
+            opacity: 0.8; animation: snowfall linear infinite;
+            filter: blur(1px);
+        }
+        @keyframes snowfall {
+            0% { transform: translateY(-10px) translateX(0); }
+            25% { transform: translateY(25vh) translateX(15px); }
+            50% { transform: translateY(50vh) translateX(-15px); }
+            75% { transform: translateY(75vh) translateX(10px); }
+            100% { transform: translateY(100vh) translateX(0); }
+        }
+
+        /* Clouds Animation */
+        .clouds-container { position: absolute; width: 100%; height: 100%; display: none; }
+        body.bg-cloudy .clouds-container { display: block; }
+        .cloud {
+            position: absolute; background: rgba(255,255,255,0.4);
+            border-radius: 100px; filter: blur(15px);
+            animation: float-clouds ease-in-out infinite;
+        }
+        @keyframes float-clouds {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Lightning */
+        .lightning {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0);
+            opacity: 0; transition: opacity 0.1s;
+        }
+        body.bg-stormy .lightning.active {
+            opacity: 1; background: rgba(255,255,255,0.15);
+        }
+
+        /* Background Colors */
+        body.bg-sunny { background: linear-gradient(180deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%); }
+        body.bg-cloudy { background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%); }
+        body.bg-rainy { background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%); }
+        body.bg-stormy { background: linear-gradient(180deg, #4b5563 0%, #1f2937 100%); }
+        body.bg-snowy { background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%); }
+        body.bg-night {
+            background: linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%);
+            color: #f1f5f9;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --bg-card: rgba(30, 41, 59, 0.6);
+            --bg-card-strong: rgba(30, 41, 59, 0.75);
+        }
+
+        .app-container { min-height: 100vh; padding: 24px; max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        .landing-content {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: calc(100vh - 48px); text-align: center;
+        }
+        .app-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; text-shadow: 0 2px 10px rgba(255,255,255,0.3); }
+        .app-subtitle { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 40px; max-width: 500px; }
+        
+        .search-wrapper {
+            display: flex; align-items: center; background: var(--bg-card-strong);
+            backdrop-filter: blur(12px); border-radius: var(--radius-xl); padding: 6px;
+            box-shadow: var(--shadow-lg); width: 100%; max-width: 520px; margin-bottom: 16px;
+        }
+        .search-input {
+            flex: 1; border: none; background: transparent; padding: 14px 24px;
+            font-size: 1rem; outline: none; color: var(--text-primary);
+        }
+        .search-btn, .location-btn {
+            border: none; border-radius: 50%; width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
+        }
+        .search-btn { background: #2563eb; color: white; margin-left: 4px; }
+        .search-btn:hover { background: #1d4ed8; }
+        .location-btn { background: rgba(0,0,0,0.05); color: var(--text-secondary); margin-left: 8px; }
+        
+        .status-message { margin-top: 16px; font-size: 0.9rem; color: var(--text-tertiary); }
+        
+        .weather-header { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+        .back-btn {
+            display: flex; align-items: center; gap: 6px; background: var(--bg-card-strong);
+            border: none; padding: 10px 16px; border-radius: var(--radius-md);
+            cursor: pointer; font-size: 0.95rem; color: var(--text-primary);
+        }
+        .search-wrapper-inline {
+            display: flex; align-items: center; background: var(--bg-card-strong);
+            border-radius: var(--radius-md); padding: 4px 8px; flex: 1; max-width: 320px;
+        }
+        .search-input-inline { flex: 1; border: none; background: transparent; padding: 8px 12px; outline: none; font-size: 0.9rem; color: var(--text-primary); }
+        .search-btn-inline, .location-btn-inline { border: none; background: transparent; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px; }
+        .day-night-toggle { margin-left: auto; background: var(--bg-card-strong); padding: 8px 16px; border-radius: var(--radius-md); font-weight: 500; }
+        
+        .location-section { text-align: center; margin-bottom: 24px; }
+        .location-name { font-size: 1.75rem; font-weight: 700; }
+        .local-time { color: var(--text-secondary); }
+        
+        .current-card {
+            background: var(--bg-card-strong); backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg); padding: 32px; text-align: center;
+            margin-bottom: 24px;
+        }
+        .weather-icon-large { font-size: 4rem; }
+        .temp-large { font-size: 3.5rem; font-weight: 700; }
+        .condition-text { color: var(--text-secondary); text-transform: capitalize; font-size: 1.1rem; }
+        .mood-text { color: var(--text-tertiary); font-style: italic; margin-top: 8px; }
+        
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-item { background: var(--bg-card); padding: 16px; border-radius: var(--radius-md); text-align: center; backdrop-filter: blur(8px); }
+        .stat-label { font-size: 0.85rem; color: var(--text-tertiary); }
+        .stat-value { font-size: 1rem; font-weight: 600; }
+        
+        .section { margin-bottom: 24px; }
+        .section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 12px; }
+        
+        .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .highlight-card { background: var(--bg-card); padding: 20px; border-radius: var(--radius-md); backdrop-filter: blur(8px); }
+        .highlight-icon { font-size: 1.5rem; margin-bottom: 8px; }
+        .highlight-label { font-size: 0.85rem; color: var(--text-tertiary); }
+        .highlight-value { font-size: 1.1rem; font-weight: 600; }
+        
+        .hourly-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+        .hour-card { flex-shrink: 0; background: var(--bg-card); padding: 16px 12px; border-radius: var(--radius-md); text-align: center; min-width: 70px; backdrop-filter: blur(8px); }
+        .hour-time { font-size: 0.8rem; color: var(--text-tertiary); }
+        
+        .forecast-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+        .forecast-card { background: var(--bg-card); padding: 16px 8px; border-radius: var(--radius-md); text-align: center; backdrop-filter: blur(8px); }
+        .forecast-day { font-size: 0.8rem; color: var(--text-tertiary); }
+        
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: 1fr; }
+            .forecast-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-layer" id="weatherLayer">
+        <div class="rain-container" id="rainLayer"></div>
+        <div class="snow-container" id="snowLayer"></div>
+        <div class="clouds-container" id="cloudsLayer"></div>
+        <div class="lightning" id="lightningLayer"></div>
+    </div>
+
+    <div class="app-container">
+        <div id="landingState" class="screen active">
+            <div class="landing-content">
+                <h1 class="app-title">Weather Forecast</h1>
+                <p class="app-subtitle">See current conditions, hourly and extended forecasts</p>
+                
+                <form id="searchForm" class="search-wrapper">
+                    <input type="text" id="cityInput" class="search-input" placeholder="Search for a city..." autocomplete="off">
+                    <button type="submit" class="search-btn">🔍</button>
+                    <button type="button" id="geoBtn" class="location-btn" title="Use my location">📍</button>
+                </form>
+                
+                <div id="statusText" class="status-message">Ready — search any city or use your location</div>
+            </div>
+        </div>
+
+        <div id="weatherContent" class="screen">
+            <header class="weather-header">
+                <button id="backBtn" class="back-btn">← Back</button>
+                <form id="searchFormSmall" class="search-wrapper-inline">
+                    <input type="text" id="cityInputSmall" class="search-input-inline" placeholder="Search another city...">
+                    <button type="submit" class="search-btn-inline">🔍</button>
+                    <button type="button" id="geoBtnSmall" class="location-btn-inline" title="Use my location">📍</button>
+                </form>
+                <div class="day-night-toggle"><span id="dayNightLabel">☀️ Day</span></div>
+            </header>
+
+            <main>
+                <div class="location-section">
+                    <h2 id="locationName" class="location-name">—</h2>
+                    <p id="localTime" class="local-time">—</p>
+                </div>
+
+                <div class="current-card">
+                    <div class="weather-icon-large" id="heroIcon">☀️</div>
+                    <div class="temp-large" id="tempMain">—°C</div>
+                    <p class="condition-text" id="conditionText">—</p>
+                    <p class="mood-text" id="moodValue">—</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-label">Feels Like</div>
+                        <div class="stat-value" id="feelsLikeChip">—°C</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Wind</div>
+                        <div class="stat-value" id="windChip">— m/s</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Humidity</div>
+                        <div class="stat-value" id="humidityChip">—%</div>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">Today's Highlights</h3>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🌅</div>
+                            <div class="highlight-label">Sunrise</div>
+                            <div class="highlight-value" id="sunriseText">—</div>
+                            <div class="highlight-label" style="margin-top:8px">Sunset</div>
+                            <div class="highlight-value" id="sunsetText">—</div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">📊</div>
+                            <div class="highlight-label">Pressure</div>
+                            <div class="highlight-value" id="pressureText">— hPa</div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">☁️</div>
+                            <div class="highlight-label">Cloud Cover</div>
+                            <div class="highlight-value" id="cloudsText">—%</div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-icon">👁️</div>
+                            <div class="highlight-label">Visibility</div>
+                            <div class="highlight-value" id="visibilityText">— km</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Hourly Forecast
+                    <div class="hourly-scroll" id="hourlyContainer"></div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">5-Day Forecast</h3>
+                    <div class="forecast-grid" id="forecastContainer"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

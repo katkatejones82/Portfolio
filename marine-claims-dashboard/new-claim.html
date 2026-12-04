@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log New Cargo Claim</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>➕ Log New Cargo Claim</h1>
+
+  <div style="margin-bottom:20px;">
+    <button onclick="window.location.href='index.html'">← Back to Dashboard</button>
+  </div>
+
+  <div class="form-container">
+    <div class="form-row">
+      <label>Reference *</label>
+      <input type="text" id="newRef" placeholder="e.g. CAR-2026-011" required>
+    </div>
+    <div class="form-row">
+      <label>Insured Name *</label>
+      <input type="text" id="newInsured" placeholder="e.g. PARS FOODS" required>
+    </div>
+    <div class="form-row">
+      <label>Cargo Type</label>
+      <input type="text" id="newCargoType" placeholder="e.g. Reefer, Electronics, General, Bulk">
+    </div>
+    <div class="form-row">
+      <label>Route / Trade Lane</label>
+      <input type="text" id="newRoute" placeholder="e.g. UK → Bermuda">
+    </div>
+    <div class="form-row">
+      <label>Gross Incurred (£)</label>
+      <input type="number" step="0.01" id="newGross" placeholder="0.00">
+    </div>
+    <div class="form-row">
+      <label>Paid (£)</label>
+      <input type="number" step="0.01" id="newPaid" placeholder="0.00">
+    </div>
+    <div class="form-row">
+      <label>Recovered (£)</label>
+      <input type="number" step="0.01" id="newRecovered" placeholder="0.00">
+    </div>
+    <div class="form-row">
+      <label>Status</label>
+      <select id="newStatus">
+        <option>Open</option>
+        <option>Closed</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Handler</label>
+      <input type="text" id="newHandler" placeholder="e.g. Lesley Price">
+    </div>
+    <div class="form-row">
+      <label>Loss Description</label>
+      <textarea id="newDesc" placeholder="Nature of loss, cause, extent of damage"></textarea>
+    </div>
+    <button onclick="addNewLoss()">Save New Cargo Claim</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="new-claim.js"></script>
+</body>
+</html>
+
+
+
